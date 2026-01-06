@@ -1,0 +1,8 @@
+@use './nullstyle';
+@use './variables' as *;
+@use './fonts';
+
+body{
+    background: $color-bg-gray;
+    font-family: 'Inter';
+}
