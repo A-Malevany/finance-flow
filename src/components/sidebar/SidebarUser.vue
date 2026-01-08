@@ -1,20 +1,31 @@
 <script setup lang="ts">
+import { useAuthStore } from '@/stores/auth';
+import { useRouter } from 'vue-router'
+
 import avatar from '@/assets/image/avatar.png'
 import IconLogout from '../icons/IconLogout.vue'
+
+const auth = useAuthStore()
+const router = useRouter()
+
+const handleLogout = async () => {
+    await auth.logoutServer()
+    router.push('/login')
+}
 </script>
 
 <template>
-    <div class="sidebar__user">
+    <div v-if="auth.user" class="sidebar__user">
         <img :src="avatar" alt="">
         <div class="sidebar__user-inner">
             <strong>
-                John Doe
+                {{ auth.user?.username }}
             </strong>
             <span>
-                john@company.com
+                {{ auth.user?.email }}
             </span>
         </div>
-        <button>
+        <button @click="handleLogout">
             <IconLogout />
         </button>
     </div>
